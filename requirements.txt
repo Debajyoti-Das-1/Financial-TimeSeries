@@ -1,0 +1,35 @@
+# Core
+torch
+torchvision
+torchaudio
+
+# Data
+numpy
+pandas
+scipy
+
+# Visualization
+matplotlib
+seaborn
+
+# ML utilities
+scikit-learn
+statsmodels
+
+# Deep Learning utilities
+tqdm
+tensorboard
+
+# Time Series specific
+arch
+pmdarima
+
+# Experiment management
+mlflow
+
+# Jupyter (optional but useful)
+notebook
+ipykernel
+
+# Attention / Transformers (for Phase-2)
+transformers

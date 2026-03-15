@@ -1,0 +1,54 @@
+experiment:
+  name: "tcn"
+  seed: 42
+
+device:
+  type: "auto"
+
+datasets:
+  - name: "IBM_OHLC"
+    path: "data/processed/IBM_OHLC.csv"
+    input_dim: 4
+
+  - name: "Gold_OHLC"
+    path: "data/processed/Gold_OHLC.csv"
+    input_dim: 4
+
+  - name: "HCLTech_OHLC"
+    path: "data/processed/HCLTech_OHLC.csv"
+    input_dim: 4
+
+  - name: "IOB_OHLC"
+    path: "data/processed/IOB_OHLC.csv"
+    input_dim: 4
+
+  - name: "RelianceInfra_OHLC"
+    path: "data/processed/RelianceInfra_OHLC.csv"
+    input_dim: 4
+
+  - name: "ExchangeRates_8C"
+    path: "data/processed/ExchangeRates_8C.csv"
+    input_dim: 8
+
+  - name: "Indexes_5"
+    path: "data/processed/Indexes_5.csv"
+    input_dim: 5
+
+window_size: 128
+horizon: 60
+
+split:
+  train_ratio: 0.7
+  val_ratio: 0.15
+
+model:
+  type: "tcn"
+  hidden_dim: 64
+  num_levels: 6
+  kernel_size: 3
+  dropout: 0.2
+
+training:
+  batch_size: 32
+  learning_rate: 0.005
+  epochs: 50

@@ -1,0 +1,42 @@
+experiment:
+  name: "dst2v_transformer"
+  seed: 42
+
+device:
+  type: "auto"
+
+datasets:
+  - name: "IBM_OHLC"
+    path: "data/processed/IBM_OHLC.csv"
+    input_dim: 4
+
+  
+
+window_size: 128
+horizon: 10
+
+split:
+  train_ratio: 0.7
+  val_ratio: 0.15
+
+model:
+  type: "dst2v_transformer"
+
+  # Time2Vec
+  time_dim: 2
+
+  # Transformer dimensions
+  d_model: 64
+  num_heads: 8
+  d_ff: 256
+
+  # Encoder / Decoder depth
+  num_encoder_layers: 2
+  num_decoder_layers: 2
+
+  dropout: 0.1
+
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  epochs: 25
